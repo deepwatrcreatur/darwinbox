@@ -1,0 +1,21 @@
+# Local experiments and proprietary artifacts
+/result
+/result-*
+/.direnv/
+/.cache/
+/.artifacts/
+/work/
+*.dmg
+*.ipsw
+*.qcow2
+*.raw
+*.img
+*.pkg
+*.xip
+*.app/
+*.xcarchive/
+*.p12
+*.mobileprovision
+*.keychain*
+.env
+__pycache__/

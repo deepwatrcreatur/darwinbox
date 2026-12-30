@@ -1,0 +1,7 @@
+title: Darwinbox
+description: Linux-first macOS application compatibility research
+theme: jekyll-theme-minimal
+markdown: kramdown
+exclude:
+  - Gemfile
+  - Gemfile.lock
