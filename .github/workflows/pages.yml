@@ -1,0 +1,81 @@
+name: Deploy research site (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (research site)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+
+      - name: Checkout beads-queue (live work queue)
+        id: queue
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: beads-queue
+          path: queue
+
+      - name: Fetch repository pull requests (for Bead links)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/pulls?state=all&per_page=100" \
+            --jq '.[] | {number, state, html_url, merged_at, body}' \
+            | jq -s '.' > prs.json
+
+      - name: Render live queue status page
+        if: steps.queue.outcome == 'success'
+        run: |
+          QUEUE_SHA=$(git -C queue rev-parse HEAD)
+          python3 site/scripts/render_queue.py \
+            --jsonl queue/.beads/issues.jsonl \
+            --prs-json prs.json \
+            --repo "${{ github.repository }}" \
+            --queue-sha "$QUEUE_SHA" \
+            --out site/docs/research/queue.md
+
+      - name: Verify relative Markdown links
+        run: python3 site/scripts/check_docs.py
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build Jekyll site from docs/
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./site/docs
+          destination: ./_site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
