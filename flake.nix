@@ -54,6 +54,7 @@
             git gh python3 jq ripgrep tree file
             clang llvm cmake ninja pkg-config
             wayland wayland-scanner wayland-protocols libdrm vulkan-headers vulkan-loader
+            libxkbcommon openssl # R05 presenter
           ];
           shellHook = ''
             echo "Darwinbox research shell; see AGENTS.md. No privileged tasks run automatically."
