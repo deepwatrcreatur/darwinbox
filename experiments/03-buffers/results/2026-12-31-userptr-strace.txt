@@ -1,0 +1,3 @@
+ioctl(24</dev/dri/renderD128>, DRM_IOCTL_AMDGPU_GEM_USERPTR, PTR) = 0
+ioctl(24</dev/dri/renderD128>, DRM_IOCTL_AMDGPU_GEM_USERPTR, PTR) = -1 EPERM (Operation not permitted)
+ioctl(24</dev/dri/renderD128>, DRM_IOCTL_AMDGPU_GEM_USERPTR, PTR) = -1 EPERM (Operation not permitted)

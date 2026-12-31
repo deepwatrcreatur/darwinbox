@@ -1,0 +1,54 @@
+[A] AMD Ryzen 9 7950X3D 16-Core Processor (RADV RAPHAEL_MENDOCINO)
+  ext: external_memory_host=1(align 4096) dma_buf+fd=1 drm_format_modifier=1 external_semaphore_fd=1 queue_family_foreign=1
+  buffer HOST_ALLOCATION: import only; an import is re-exportable as DMA_BUF: no (exportFromImportedHandleTypes 0)
+  buffer DMA_BUF: import+export; an import is re-exportable as DMA_BUF: yes (exportFromImportedHandleTypes 0x201)
+  linear BGRA8 image over HOST_ALLOCATION, transfer: import only
+  linear BGRA8 image over HOST_ALLOCATION, sampled: import only
+  linear BGRA8 image over HOST_ALLOCATION, color-attachment: import only
+  BGRA8 modifier 0x020000000056bb03 planes 2 color-attachment 1: import+export
+  BGRA8 modifier 0x0200000000401b03 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 0x0200000000401603 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 0x0200000000000901 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 000000000000000000 planes 1 color-attachment 1: import+export
+
+[A] Tesla P40
+  ext: external_memory_host=1(align 4096) dma_buf+fd=1 drm_format_modifier=1 external_semaphore_fd=1 queue_family_foreign=1
+  buffer HOST_ALLOCATION: import+export; an import is re-exportable as DMA_BUF: no (exportFromImportedHandleTypes 0x80)
+  buffer DMA_BUF: import+export; an import is re-exportable as DMA_BUF: yes (exportFromImportedHandleTypes 0x200)
+  linear BGRA8 image over HOST_ALLOCATION, transfer: import+export
+  linear BGRA8 image over HOST_ALLOCATION, sampled: import+export
+  linear BGRA8 image over HOST_ALLOCATION, color-attachment: import+export
+  BGRA8 modifier 0x03000000004fe015 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 0x03000000004fe014 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 0x03000000004fe013 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 0x03000000004fe012 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 0x03000000004fe011 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 0x03000000004fe010 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 000000000000000000 planes 1 color-attachment 0: import+export
+
+[A] llvmpipe (LLVM 21.1.8, 256 bits)
+  ext: external_memory_host=1(align 4096) dma_buf+fd=1 drm_format_modifier=1 external_semaphore_fd=1 queue_family_foreign=1
+  buffer HOST_ALLOCATION: import only; an import is re-exportable as DMA_BUF: no (exportFromImportedHandleTypes 0)
+  buffer DMA_BUF: import+export; an import is re-exportable as DMA_BUF: yes (exportFromImportedHandleTypes 0x200)
+  linear BGRA8 image over HOST_ALLOCATION, transfer: import only
+  linear BGRA8 image over HOST_ALLOCATION, sampled: import only
+  linear BGRA8 image over HOST_ALLOCATION, color-attachment: import only
+  BGRA8 modifier 000000000000000000 planes 1 color-attachment 1: import+export
+
+[G] Wayland
+  global wl_subcompositor v1
+  global wp_viewporter v1
+  global wp_presentation v2
+  global wp_alpha_modifier_v1 v1
+  global zwp_linux_dmabuf_v1 v5
+  global xdg_wm_base v5
+  default feedback: main device 226:129, 1 tranches, 432 format/modifier pairs, XRGB8888+LINEAR listed: 1
+  UNSUP image of AMD Ryzen 9 7950X3D 16-Core Processor (R, stride 7680, modifier 0x200000000401b03: compositor refused
+  PASS  image of AMD Ryzen 9 7950X3D 16-Core Processor (R, stride 7680, modifier 0: compositor made a wl_buffer
+  PASS  image of Tesla P40, stride 7680, modifier 0x3000000004fe015: compositor made a wl_buffer
+  PASS  image of Tesla P40, stride 7680, modifier 0: compositor made a wl_buffer
+  PASS  image of llvmpipe (LLVM 21.1.8, 256 bits), stride 7680, modifier 0: compositor made a wl_buffer
+  PASS  udmabuf over memfd pages, stride 7680, modifier 0: compositor made a wl_buffer
+  PASS  two toplevels, 24 dma-buf commits, 24 frame callbacks, 11 wl_buffer.release events, no protocol error
+
+DONE (0 failed)

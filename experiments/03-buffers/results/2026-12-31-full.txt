@@ -1,0 +1,183 @@
+[A] AMD Ryzen 9 7950X3D 16-Core Processor (RADV RAPHAEL_MENDOCINO)
+  ext: external_memory_host=1(align 4096) dma_buf+fd=1 drm_format_modifier=1 external_semaphore_fd=1 queue_family_foreign=1
+  buffer HOST_ALLOCATION: import only; an import is re-exportable as DMA_BUF: no (exportFromImportedHandleTypes 0)
+  buffer DMA_BUF: import+export; an import is re-exportable as DMA_BUF: yes (exportFromImportedHandleTypes 0x201)
+  linear BGRA8 image over HOST_ALLOCATION, transfer: import only
+  linear BGRA8 image over HOST_ALLOCATION, sampled: import only
+  linear BGRA8 image over HOST_ALLOCATION, color-attachment: import only
+  BGRA8 modifier 0x020000000056bb03 planes 2 color-attachment 1: import+export
+  BGRA8 modifier 0x0200000000401b03 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 0x0200000000401603 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 0x0200000000000901 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 000000000000000000 planes 1 color-attachment 1: import+export
+
+[A] Tesla P40
+  ext: external_memory_host=1(align 4096) dma_buf+fd=1 drm_format_modifier=1 external_semaphore_fd=1 queue_family_foreign=1
+  buffer HOST_ALLOCATION: import+export; an import is re-exportable as DMA_BUF: no (exportFromImportedHandleTypes 0x80)
+  buffer DMA_BUF: import+export; an import is re-exportable as DMA_BUF: yes (exportFromImportedHandleTypes 0x200)
+  linear BGRA8 image over HOST_ALLOCATION, transfer: import+export
+  linear BGRA8 image over HOST_ALLOCATION, sampled: import+export
+  linear BGRA8 image over HOST_ALLOCATION, color-attachment: import+export
+  BGRA8 modifier 0x03000000004fe015 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 0x03000000004fe014 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 0x03000000004fe013 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 0x03000000004fe012 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 0x03000000004fe011 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 0x03000000004fe010 planes 1 color-attachment 1: import+export
+  BGRA8 modifier 000000000000000000 planes 1 color-attachment 0: import+export
+
+[A] llvmpipe (LLVM 21.1.8, 256 bits)
+  ext: external_memory_host=1(align 4096) dma_buf+fd=1 drm_format_modifier=1 external_semaphore_fd=1 queue_family_foreign=1
+  buffer HOST_ALLOCATION: import only; an import is re-exportable as DMA_BUF: no (exportFromImportedHandleTypes 0)
+  buffer DMA_BUF: import+export; an import is re-exportable as DMA_BUF: yes (exportFromImportedHandleTypes 0x200)
+  linear BGRA8 image over HOST_ALLOCATION, transfer: import only
+  linear BGRA8 image over HOST_ALLOCATION, sampled: import only
+  linear BGRA8 image over HOST_ALLOCATION, color-attachment: import only
+  BGRA8 modifier 000000000000000000 planes 1 color-attachment 1: import+export
+
+[B] host-pointer import on AMD Ryzen 9 7950X3D 16-Core Processor (RADV RAPHAEL_MENDOCINO)
+  PASS  private anonymous pages [rd wr mr mw me ac sd ]: CPU write->GPU read 0/262144 wrong, GPU write->CPU read 0/262144 wrong
+  UNSUP shared memfd pages [rd wr sh mr mw me ms sd ]: vkAllocateMemory = -1000072003
+  UNSUP driver-inserted pages of an anon-inode file [rd wr sh mr mw ms de sd mm ]: vkAllocateMemory = -1000072003
+[C] udmabuf import on AMD Ryzen 9 7950X3D 16-Core Processor (RADV RAPHAEL_MENDOCINO)
+  PASS  udmabuf over memfd pages: CPU write->GPU read 0/262144 wrong, GPU write->CPU read 0/262144 wrong
+
+[B] host-pointer import on Tesla P40
+  PASS  private anonymous pages [rd wr mr mw me ac sd ]: CPU write->GPU read 0/262144 wrong, GPU write->CPU read 0/262144 wrong
+  PASS  shared memfd pages [rd wr sh mr mw me ms sd ]: CPU write->GPU read 0/262144 wrong, GPU write->CPU read 0/262144 wrong
+  PASS  driver-inserted pages of an anon-inode file [rd wr sh mr mw ms de sd mm ]: CPU write->GPU read 0/262144 wrong, GPU write->CPU read 0/262144 wrong
+[C] udmabuf import on Tesla P40
+  PASS  udmabuf over memfd pages: CPU write->GPU read 0/262144 wrong, GPU write->CPU read 0/262144 wrong
+
+[B] host-pointer import on llvmpipe (LLVM 21.1.8, 256 bits)
+  PASS  private anonymous pages [rd wr mr mw me ac sd ]: CPU write->GPU read 0/262144 wrong, GPU write->CPU read 0/262144 wrong
+  PASS  shared memfd pages [rd wr sh mr mw me ms sd ]: CPU write->GPU read 0/262144 wrong, GPU write->CPU read 0/262144 wrong
+  PASS  driver-inserted pages of an anon-inode file [rd wr sh mr mw ms de sd mm ]: CPU write->GPU read 0/262144 wrong, GPU write->CPU read 0/262144 wrong
+[C] udmabuf import on llvmpipe (LLVM 21.1.8, 256 bits)
+  PASS  udmabuf over memfd pages: CPU write->GPU read 0/262144 wrong, GPU write->CPU read 0/262144 wrong
+
+[D] AMD Ryzen 9 7950X3D 16-Core Processor (RADV RAPHAEL_MENDOCINO) -> AMD Ryzen 9 7950X3D 16-Core Processor (RADV RAPHAEL_MENDOCINO) (second VkDevice), modifier 0x200000000401b03
+        fd is /dmabuf:, size 8847360, offset 0, stride 7680, inode equal across two exports
+        amdgpu fdinfo before import: vram 8948 KiB, gtt 10884 KiB
+        amdgpu fdinfo after importer use: vram 9224 KiB, gtt 19320 KiB
+  PASS  importer reads the exporter's frame: 0/2073600 pixels wrong
+  PASS  importer writes a 250x123 rectangle, exporter sees it and nothing else: 0 wrong
+  PASS  exporter image, memory and fd freed; importer still reads the frame: 0 wrong
+
+[D] AMD Ryzen 9 7950X3D 16-Core Processor (RADV RAPHAEL_MENDOCINO) -> AMD Ryzen 9 7950X3D 16-Core Processor (RADV RAPHAEL_MENDOCINO) (second VkDevice), modifier 0
+        fd is /dmabuf:, size 8294400, offset 0, stride 7680, inode equal across two exports
+        amdgpu fdinfo before import: vram 8416 KiB, gtt 11076 KiB
+        amdgpu fdinfo after importer use: vram 8680 KiB, gtt 19512 KiB
+  PASS  importer reads the exporter's frame: 0/2073600 pixels wrong
+  PASS  importer writes a 250x123 rectangle, exporter sees it and nothing else: 0 wrong
+  PASS  exporter image, memory and fd freed; importer still reads the frame: 0 wrong
+
+[D] AMD Ryzen 9 7950X3D 16-Core Processor (RADV RAPHAEL_MENDOCINO) -> Tesla P40, modifier 0
+        fd is /dmabuf:, size 8294400, offset 0, stride 7680, inode equal across two exports
+        amdgpu fdinfo before import: vram 8416 KiB, gtt 11260 KiB
+        amdgpu fdinfo after importer use: vram 316 KiB, gtt 19360 KiB
+  PASS  importer reads the exporter's frame: 0/2073600 pixels wrong
+  PASS  importer writes a 250x123 rectangle, exporter sees it and nothing else: 0 wrong
+  PASS  exporter image, memory and fd freed; importer still reads the frame: 0 wrong
+
+[D] AMD Ryzen 9 7950X3D 16-Core Processor (RADV RAPHAEL_MENDOCINO) -> llvmpipe (LLVM 21.1.8, 256 bits), modifier 0
+        fd is /dmabuf:, size 8294400, offset 0, stride 7680, inode equal across two exports
+        amdgpu fdinfo before import: vram 8416 KiB, gtt 11452 KiB
+  UNSUP import on llvmpipe (LLVM 21.1.8, 256 bits): VkResult -1000072003
+
+[D] Tesla P40 -> Tesla P40 (second VkDevice), modifier 0x3000000004fe015
+        fd is /dmabuf:, size 10485760, offset 0, stride 7680, inode different across two exports
+        amdgpu fdinfo before import: vram 308 KiB, gtt 3352 KiB
+        amdgpu fdinfo after importer use: vram 308 KiB, gtt 3352 KiB
+  PASS  importer reads the exporter's frame: 0/2073600 pixels wrong
+  PASS  importer writes a 250x123 rectangle, exporter sees it and nothing else: 0 wrong
+  PASS  exporter image, memory and fd freed; importer still reads the frame: 0 wrong
+
+[D] Tesla P40 -> Tesla P40 (second VkDevice), modifier 0
+        fd is /dmabuf:, size 8388608, offset 0, stride 7680, inode different across two exports
+        amdgpu fdinfo before import: vram 308 KiB, gtt 3352 KiB
+        amdgpu fdinfo after importer use: vram 308 KiB, gtt 3352 KiB
+  PASS  importer reads the exporter's frame: 0/2073600 pixels wrong
+  PASS  importer writes a 250x123 rectangle, exporter sees it and nothing else: 0 wrong
+  PASS  exporter image, memory and fd freed; importer still reads the frame: 0 wrong
+
+[D] Tesla P40 -> AMD Ryzen 9 7950X3D 16-Core Processor (RADV RAPHAEL_MENDOCINO), modifier 0
+        fd is /dmabuf:, size 8388608, offset 0, stride 7680, inode different across two exports
+        amdgpu fdinfo before import: vram 308 KiB, gtt 3360 KiB
+radv/amdgpu: Not enough memory for command submission.
+  UNSUP import succeeded, but the importer's first GPU use of it failed: VkResult -4
+
+[D] Tesla P40 -> llvmpipe (LLVM 21.1.8, 256 bits), modifier 0
+        fd is /dmabuf:, size 8388608, offset 0, stride 7680, inode different across two exports
+        amdgpu fdinfo before import: vram 304 KiB, gtt 3352 KiB
+        amdgpu fdinfo after importer use: vram 304 KiB, gtt 3352 KiB
+  PASS  importer reads the exporter's frame: 0/2073600 pixels wrong
+  PASS  importer writes a 250x123 rectangle, exporter sees it and nothing else: 0 wrong
+  PASS  exporter image, memory and fd freed; importer still reads the frame: 0 wrong
+
+[D] llvmpipe (LLVM 21.1.8, 256 bits) -> llvmpipe (LLVM 21.1.8, 256 bits) (second VkDevice), modifier 0
+        fd is /dmabuf:, size 8294400, offset 0, stride 7680, inode equal across two exports
+        amdgpu fdinfo before import: vram 304 KiB, gtt 3352 KiB
+        amdgpu fdinfo after importer use: vram 304 KiB, gtt 3352 KiB
+  PASS  importer reads the exporter's frame: 0/2073600 pixels wrong
+  PASS  importer writes a 250x123 rectangle, exporter sees it and nothing else: 0 wrong
+  PASS  exporter image, memory and fd freed; importer still reads the frame: 0 wrong
+
+[D] llvmpipe (LLVM 21.1.8, 256 bits) -> AMD Ryzen 9 7950X3D 16-Core Processor (RADV RAPHAEL_MENDOCINO), modifier 0
+        fd is /dmabuf:, size 8294400, offset 0, stride 7680, inode equal across two exports
+        amdgpu fdinfo before import: vram 304 KiB, gtt 3360 KiB
+        amdgpu fdinfo after importer use: vram 576 KiB, gtt 19896 KiB
+  PASS  importer reads the exporter's frame: 0/2073600 pixels wrong
+  PASS  importer writes a 250x123 rectangle, exporter sees it and nothing else: 0 wrong
+  PASS  exporter image, memory and fd freed; importer still reads the frame: 0 wrong
+
+[D] llvmpipe (LLVM 21.1.8, 256 bits) -> Tesla P40, modifier 0
+        fd is /dmabuf:, size 8294400, offset 0, stride 7680, inode equal across two exports
+        amdgpu fdinfo before import: vram 308 KiB, gtt 3352 KiB
+        amdgpu fdinfo after importer use: vram 308 KiB, gtt 3352 KiB
+  PASS  importer reads the exporter's frame: 0/2073600 pixels wrong
+  PASS  importer writes a 250x123 rectangle, exporter sees it and nothing else: 0 wrong
+  PASS  exporter image, memory and fd freed; importer still reads the frame: 0 wrong
+
+[E] explicit sync on AMD Ryzen 9 7950X3D 16-Core Processor (RADV RAPHAEL_MENDOCINO)
+        sync_file fd exported, pending right after submit
+  PASS  DMA_BUF_IOCTL_IMPORT_SYNC_FILE: producer's fence attached to the dma-buf
+  PASS  DMA_BUF_IOCTL_EXPORT_SYNC_FILE: consumer's fence taken from the dma-buf
+  PASS  consumer waits on that fence on its GPU queue and reads the last of 400 clears: 0 wrong
+
+[E] explicit sync on Tesla P40
+        sync_file fd exported, pending right after submit
+  PASS  DMA_BUF_IOCTL_IMPORT_SYNC_FILE: producer's fence attached to the dma-buf
+  PASS  DMA_BUF_IOCTL_EXPORT_SYNC_FILE: consumer's fence taken from the dma-buf
+  PASS  consumer waits on that fence on its GPU queue and reads the last of 400 clears: 0 wrong
+
+[E] explicit sync on llvmpipe (LLVM 21.1.8, 256 bits)
+        sync_file fd exported, signalled right after submit
+  PASS  DMA_BUF_IOCTL_IMPORT_SYNC_FILE: producer's fence attached to the dma-buf
+  PASS  DMA_BUF_IOCTL_EXPORT_SYNC_FILE: consumer's fence taken from the dma-buf
+  PASS  consumer waits on that fence on its GPU queue and reads the last of 400 clears: 0 wrong
+
+[F] descriptors after repeated share cycles
+  PASS  AMD Ryzen 9 7950X3D 16-Core Processor (RADV RAPHAEL_MENDOCINO): 43 open after 1 cycle, 43 after 11
+  PASS  Tesla P40: 43 open after 1 cycle, 43 after 11
+  PASS  llvmpipe (LLVM 21.1.8, 256 bits): 43 open after 1 cycle, 43 after 11
+
+[G] Wayland
+  global wp_viewporter v1
+  global wp_fractional_scale_manager_v1 v1
+  global wl_subcompositor v1
+  global wp_presentation v2
+  global wp_color_manager_v1 v1
+  global wp_alpha_modifier_v1 v1
+  global zwp_linux_dmabuf_v1 v5
+  global wp_linux_drm_syncobj_manager_v1 v1
+  global xdg_wm_base v6
+  default feedback: main device 226:128, 3 tranches, 183 format/modifier pairs, XRGB8888+LINEAR listed: 1
+  PASS  image of AMD Ryzen 9 7950X3D 16-Core Processor (R, stride 7680, modifier 0x200000000401b03: compositor made a wl_buffer
+  PASS  image of AMD Ryzen 9 7950X3D 16-Core Processor (R, stride 7680, modifier 0: compositor made a wl_buffer
+  UNSUP image of Tesla P40, stride 7680, modifier 0x3000000004fe015: compositor refused
+  PASS  image of Tesla P40, stride 7680, modifier 0: compositor made a wl_buffer
+  PASS  image of llvmpipe (LLVM 21.1.8, 256 bits), stride 7680, modifier 0: compositor made a wl_buffer
+  PASS  udmabuf over memfd pages, stride 7680, modifier 0: compositor made a wl_buffer
+
+DONE (0 failed)
