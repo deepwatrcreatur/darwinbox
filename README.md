@@ -14,8 +14,8 @@ The long-term goal is to avoid virtual Mac hardware, not to recreate the macOS d
 - [Architecture](docs/architecture/overview.md) — candidate backends and graphics boundaries.
 - [Upstream source audit](docs/research/upstream-audit.md) — pinned source evidence, limitations and research links.
 - [Compatibility matrix](docs/compatibility/matrix.md) — explicit unknowns.
-- [Research tasks](docs/research/tasks.md) — eight independent workstreams.
-- [Issues](https://github.com/deepwatrcreatur/darwinbox/issues) — claim work here before changing shared code.
+- [Research tasks](docs/research/tasks.md) — eight independent workstreams (live agent queue in `beads-queue` via `beads-q`).
+- [Issues](https://github.com/deepwatrcreatur/darwinbox/issues) — public mirror of research workstreams; agents claim work atomically via `beads-q` (see [AGENTS.md](AGENTS.md)).
 
 ## Development
 
