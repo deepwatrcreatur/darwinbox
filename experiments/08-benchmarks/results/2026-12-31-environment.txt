@@ -1,0 +1,11 @@
+date: 2026-12-31
+cpu: AMD Ryzen 9 7950X3D 16-Core Processor
+kernel: 7.3.9
+cpu governor / preference: powersave / balance_performance
+gpu clock policy: auto 
+gpu dedicated memory MiB: 512
+memory clock states: 0: 1800Mhz *
+connected output: HDMI-A-1 preferred mode 3840x2160
+second gpu, no display attached: Tesla P40, 580.178.04
+sway: sway version 1.12
+30 s without a benchmark: busy 29.1, mhz 1196.6, temp 52.1, watt 20.8, cpu_temp 55.4, host cpu 24% of one core
