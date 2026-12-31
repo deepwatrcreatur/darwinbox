@@ -41,6 +41,7 @@ def configs():
     for g in ("nvidia", "cross"):
         yield f"4k-150-scroll-{g}", *one("4k", 1.5, "--input"), "scroll", "exact", g
         yield f"4k-150-scroll-2x-{g}", *one("4k", 1.5, "--input", "--oversample"), "scroll", "oversample 2x", g
+    yield "4k-100-scroll-shm-nvidia", *one("4k", 1, "--input", "--shm"), "scroll", "exact", "nvidia"  # R05's unpinned compositor ran on this GPU
     pair = [(*RES["4k"], 1.5), (*RES["1440p"], 1.25)]
     yield "mixed-4k150-1440p125-scroll", pair, [((), 0), ((), 1)], "scroll", "exact"
     yield "mixed-4k150-1440p125-scroll-2x", pair, [(("--oversample",), 0), (("--oversample",), 1)], "scroll", "oversample 2x"
