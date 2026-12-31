@@ -1,6 +1,6 @@
 # 4K fractional scaling benchmark plan
 
-Status: design, no recorded measurements. User reports serious lag on a 4K TV and BenQ 32-inch monitor when fractional scaling in Hackintosh; no diagnosis established. Avoid unsupported claims WindowServer is entirely single-threaded.
+Status: native headless baseline recorded in [benchmark-results.md](benchmark-results.md); physical and macOS rows open. User reports serious lag on a 4K TV and BenQ 32-inch monitor when fractional scaling in Hackintosh; no diagnosis established. Avoid unsupported claims WindowServer is entirely single-threaded.
 
 ## Why measure
 At 3840×2160 physical resolution, a macOS “looks like 2560×1440” mode may render 5120×2880 before downsampling (14.75 vs 8.29 Mpx, +78%); 3008×1692 at 2x yields 6016×3384 (20.36 Mpx, +145%). Actual per-app backing and compositor path vary. Wayland supports fractional-scale hints and viewport mapping, but an app may still render an oversized buffer. GPU acceleration, CPU, synchronization, memory bandwidth and display refresh all matter.
