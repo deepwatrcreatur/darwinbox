@@ -6,6 +6,7 @@ title: Darwinbox research handbook
 Research into making macOS applications first-class Linux applications. This site is the persistent project memory, not a working product announcement.
 
 - [Architecture and graphics paths](architecture/overview.md)
+- [Backend strategy for Linux-first iOS development](architecture/ios-backend-strategy.md) — Xcode, Apple Silicon, Hackintosh, Anathema, and hosted XNU trade-offs
 - [Pinned upstream source audit](research/upstream-audit.md)
 - [Live research work queue](research/queue.md) — auto-projected from `beads-queue` at Pages build time
 - [Research tasks](research/tasks.md)
