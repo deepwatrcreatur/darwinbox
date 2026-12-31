@@ -1,0 +1,81 @@
+PASS  wrong token is rejected and nothing is mapped
+PASS  token file readable by others is refused
+PASS  producer refuses input that was not granted
+PASS  two independent xdg_toplevels with the guest titles  {'Darwinbox fixture B': (800, 592), 'Darwinbox fixture A': (800, 592)}
+PASS  two distinct opaque IDs
+PASS  occlusion/uncovered: guest desktop control  A's desktop area shows 0.0% B colours and 91.3% A background
+INFO  occlusion/covered: {'contains': True}
+PASS  occlusion/covered: guest desktop control  A's desktop area shows 98.9% B colours and 0.0% A background
+INFO  occlusion/uncovered again: {'intersects': False}
+PASS  occlusion/uncovered again: guest desktop control  A's desktop area shows 0.0% B colours and 91.3% A background
+PASS  host resize to 1000x760 reaches the guest and comes back  101.0 ms
+PASS  host resize to 900x700 reaches the guest and comes back  90.9 ms
+PASS  the other window keeps its size
+PASS  guest minimum size wins  (640, 432)
+PASS  a resize by the guest itself is followed, not fought  (940, 700)
+PASS  after a burst of 20 resizes guest and host agree  2 requests, last 1200, asked 1200
+PASS  keys reach only Darwinbox fixture A
+PASS  keys reach only Darwinbox fixture B
+INFO  guest activation: 3 requests, isKey=[False, False, False], appActive=[False, False, False]
+PASS  click lands on Darwinbox fixture A at (500,380)  (500, 380)
+PASS  click lands on Darwinbox fixture A at (100,152)  (100, 152)
+PASS  click lands on Darwinbox fixture A at (900,532)  (900, 532)
+PASS  click lands on Darwinbox fixture B at (470,350)  (470, 350)
+PASS  click lands on Darwinbox fixture B at (94,140)  (94, 140)
+PASS  click lands on Darwinbox fixture B at (846,489)  (846, 489)
+PASS  drag
+PASS  scroll  -15
+PASS  focus alone sends no clipboard
+PASS  Ctrl+V sends host text
+PASS  guest text reaches the host
+PASS  revoking consent withdraws the guest text
+PASS  revoked consent stops both directions
+PASS  title change keeps the window
+PASS  minimize removes the toplevel and restore brings it back with the same ID  {'visible': False, 'mini': True, 'hidden': False}
+PASS  hide removes the toplevel and unhide brings it back with the same ID  {'visible': False, 'mini': False, 'hidden': True}
+DATA  sheet: {'extra toplevels': [{'title': 'Darwinbox fixture sheet'}], 'reported': []}
+PASS  dismissed sheet leaves no toplevel
+DATA  context menu: [{'h': 34, 'layer': 101, 'title': '', 'w': 104}]
+PASS  context menu is reported, not mapped
+PASS  stalled client: at most 2 queued and 2 in flight, oldest dropped  dropped 173, max queue 2, max in flight 2
+PASS  windows hidden on the host stop the transfer  in flight [2, 2]
+PASS  disconnect removes both toplevels
+PASS  reconnect creates new IDs  connected after 156 ms
+PASS  no descriptor leak after reconnect  (6, 6)
+PASS  tunnel loss removes both toplevels  connection closed
+PASS  session recovers with a new tunnel
+PASS  guest can veto a close
+PASS  accepted close removes only that window  off screen, still retained by the app
+PASS  clean exit, no toplevel left  {'commits': 3767, 'replaced': 5, 'nobuf': 0, 'maxrss_mb': 24}
+PASS  no stale frame replay  3772 frames, 3719 decoded
+DATA  occlusion/uncovered: guest visible=True, fixture counter +307, displayLink +155, frames 155, distinct counters 155, undecoded 0, B-coloured pixels 0, non-A pixels 0
+PASS  occlusion/uncovered: A keeps updating with no foreign pixel
+DATA  occlusion/covered: guest visible=False, fixture counter +601, displayLink +304, frames 304, distinct counters 304, undecoded 0, B-coloured pixels 0, non-A pixels 0
+PASS  occlusion/covered: A keeps updating with no foreign pixel
+DATA  occlusion/uncovered again: guest visible=True, fixture counter +304, displayLink +154, frames 154, distinct counters 154, undecoded 0, B-coloured pixels 0, non-A pixels 0
+PASS  occlusion/uncovered again: A keeps updating with no foreign pixel
+PASS  detector control: B's own frames contain B colours  614074 pixels
+DATA  minimize: frames in 2 s while off 0, in 1 s after return 30
+DATA  hide: frames in 2 s while off 0, in 1 s after return 30
+DATA  sheet on parent: frames 30, sizes [(1000, 760)], non-A pixels in last 569088
+DATA  input to guest receipt note, n=100: p50 9.9, p95 24.8, p99 44.3 ms
+DATA  input to presented picture, n=100: p50 63.3, p95 83.5, p99 103.9 ms
+RESULT  49 passed, 0 failed
+remote directory removed
+remote processes left: 0
+--- producer log
+screenCapture=true postEvent=false accessibility=false
+RESULT authorized: SCShareableContent returned 40 windows, 1 displays
+ready offered=15
+rejected: authentication failed
+session granted=1
+session closed: 1 streams stopped, clean=true, input refused=1
+session granted=15
+released 1 held inputs
+session closed: 2 streams stopped, clean=true, input refused=0
+session granted=15
+session closed: 2 streams stopped, clean=true, input refused=0
+session granted=15
+session closed: 2 streams stopped, clean=true, input refused=0
+stopping: signal 15
+work directory: (local)
