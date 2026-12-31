@@ -7,6 +7,7 @@ Research into making macOS applications first-class Linux applications. This sit
 
 - [Architecture and graphics paths](architecture/overview.md)
 - [Pinned upstream source audit](research/upstream-audit.md)
+- [Live research work queue](research/queue.md) — auto-projected from `beads-queue` at Pages build time
 - [Research tasks](research/tasks.md)
 - [Publishing and local setup](publishing.md)
 - [4K scaling and measurement plan](research/benchmarks.md)

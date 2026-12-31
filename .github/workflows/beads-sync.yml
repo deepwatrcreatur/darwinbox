@@ -1,0 +1,54 @@
+name: Beads queue hygiene and GitHub Issues sync
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: beads-sync
+  cancel-in-progress: false
+
+jobs:
+  no-beads-on-main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify .beads/ is absent from main and PRs
+        run: |
+          if [ -e .beads ]; then
+            echo "ERROR: .beads/ must live only on the orphan beads-queue branch, never on main or feature branches." >&2
+            exit 1
+          fi
+      - name: Verify relative Markdown links
+        run: python3 scripts/check_docs.py
+
+  sync-issues:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (sync scripts)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-repo
+
+      - name: Checkout beads-queue
+        uses: actions/checkout@v4
+        with:
+          ref: beads-queue
+          path: queue
+
+      - name: Validate beads-queue hygiene and sync GitHub Issues
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 main-repo/scripts/sync_beads_to_github.py \
+            --jsonl queue/.beads/issues.jsonl \
+            --repo "${{ github.repository }}"
