@@ -11,6 +11,7 @@ Research into making macOS applications first-class Linux applications. This sit
 - [Live research work queue](research/queue.md) — auto-projected from `beads-queue` at Pages build time
 - [Research tasks](research/tasks.md)
 - Gate G1 audits: [R01 Hosted XNU & x86-64 boundary](research/hosted-xnu.md) · [R02 Anathema AOT](research/anathema.md) · [R03 IOSurface & DMA-BUF](research/buffers.md) · [R04 WindowServer & offload](research/windowserver.md)
+- Gates G2–G3 experiments & baselines: [R05 Seamless window prototype](research/seamless.md) · [R06 Xcode & iOS dependencies](research/xcode-dependencies.md) · [R07 NixOS packaging & isolation](research/nixos.md) · [R08 Fractional-scaling baselines](research/benchmark-results.md)
 - [Publishing and local setup](publishing.md)
 - [4K scaling and measurement plan](research/benchmarks.md)
 - [Xcode capability ladder](research/xcode.md)
