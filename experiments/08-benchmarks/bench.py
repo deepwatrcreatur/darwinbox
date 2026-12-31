@@ -281,7 +281,7 @@ def measure(work, emit, name, outputs, clients, workload, mode, gpu="amd"):
             windows.append((a, snap(), rss(sw.p.pid), [rss(p.pid) for p in procs]))
         contrast = [stripes(work, sw, out + 1) for _, out in clients] if workload in ("scroll", "typing") else []
         for (size, _), (_, out) in zip(contrast, clients):
-            assert size == outputs[out][:2], (size, outputs[out])
+            assert all(abs(x - y) <= 1 for x, y in zip(size, outputs[out])), (size, outputs[out])  # grim rounds the logical size
         for p in procs:
             halt(p)
         logs = [frames(f"{work}/frames{i}.csv") for i in range(len(clients))]
