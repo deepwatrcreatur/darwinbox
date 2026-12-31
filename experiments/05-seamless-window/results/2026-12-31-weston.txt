@@ -1,0 +1,14 @@
+{"ev":"ready","viewporter":1,"presentation":1,"seat":0,"presentation_clock":4}
+{"ev":"connected","caps":1,"t":1031107451832891}
+{"ev":"add","win":"5162ebaacc3e1cc9","title":"Darwinbox fixture A"}
+{"ev":"add","win":"1e849f33545630eb","title":"Darwinbox fixture B"}
+{"ev":"mapped","win":"5162ebaacc3e1cc9","w":800,"h":560}
+{"ev":"mapped","win":"1e849f33545630eb","w":800,"h":560}
+{"ev":"exit","commits":582,"replaced":6,"nobuf":0,"bytes":1053744885,"cpu_s":0.141,"maxrss_mb":16}
+window 5162ebaacc3e1cc9: 291 committed, 0 with a CLOCK_MONOTONIC presentation time
+window 1e849f33545630eb: 291 committed, 0 with a CLOCK_MONOTONIC presentation time
+--- producer log
+ready
+session granted=1
+session closed
+work directory: (local)

@@ -1,0 +1,54 @@
+unpacking 'https://github.com/NixOS/nixpkgs/archive/0a961f2ba865a8881a7689536f72d7a37a9b0c9b.tar.gz' into the Git cache...
+PASS  wrong token is rejected and nothing is mapped
+PASS  token file readable by others is refused
+PASS  producer refuses input that was not granted
+PASS  two independent xdg_toplevels with the guest titles  {'Darwinbox fixture A': (800, 560), 'Darwinbox fixture B': (800, 560)}
+PASS  two distinct opaque IDs
+INFO  occlusion: not applicable to the synthetic producer
+PASS  host resize to 1000x760 reaches the guest and comes back  6.9 ms
+PASS  host resize to 900x700 reaches the guest and comes back  4.8 ms
+PASS  the other window keeps its size
+PASS  guest minimum size wins  (640, 428)
+PASS  a resize by the guest itself is followed, not fought  (940, 700)
+PASS  after a burst of 20 resizes guest and host agree  18 requests, last 1190, asked 1200
+PASS  keys reach only Darwinbox fixture A
+PASS  keys reach only Darwinbox fixture B
+PASS  click lands on Darwinbox fixture A at (500,380)  (500.0, 380.0)
+PASS  click lands on Darwinbox fixture A at (100,152)  (100.0, 152.0)
+PASS  click lands on Darwinbox fixture A at (900,532)  (900.0, 532.0)
+PASS  click lands on Darwinbox fixture B at (470,350)  (470.0, 350.0)
+PASS  click lands on Darwinbox fixture B at (94,140)  (94.0, 140.0)
+PASS  click lands on Darwinbox fixture B at (846,489)  (846.0, 489.0)
+PASS  drag
+PASS  scroll  -15.0
+PASS  focus alone sends no clipboard
+PASS  Ctrl+V sends host text
+PASS  guest text reaches the host
+PASS  revoking consent withdraws the guest text
+PASS  revoked consent stops both directions
+PASS  title change keeps the window
+PASS  hide removes the toplevel and unhide brings it back with the same ID  {'visible': None, 'mini': None, 'hidden': None}
+PASS  stalled client: at most 2 queued and 2 in flight, oldest dropped  dropped 354, max queue 2, max in flight 2
+PASS  windows hidden on the host stop the transfer  in flight [2, 2]
+PASS  disconnect removes both toplevels
+PASS  reconnect creates new IDs  connected after 0 ms
+PASS  no descriptor leak after reconnect  (6, 6)
+PASS  guest can veto a close
+PASS  accepted close removes only that window  destroyed
+PASS  clean exit, no toplevel left  {'commits': 3782, 'replaced': 128, 'nobuf': 0, 'maxrss_mb': 24}
+PASS  no stale frame replay  3910 frames, 3910 decoded
+DATA  hide: frames in 2 s while off 0, in 1 s after return 60
+DATA  input to guest receipt note, n=100: p50 0.3, p95 1.6, p99 1.9 ms
+DATA  input to presented picture, n=100: p50 26.9, p95 34.3, p99 35.4 ms
+RESULT  37 passed, 0 failed
+--- producer log
+ready
+rejected: authentication failed
+session granted=1
+session closed
+session granted=15
+released 1 held inputs
+session closed
+session granted=15
+session closed
+work directory: (local)
