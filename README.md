@@ -19,7 +19,7 @@ The long-term goal is to avoid virtual Mac hardware, not to recreate the macOS d
 
 ## Development
 
-Use `nix develop` (Nix with flakes enabled) for research tooling; it does not install Darwin, modify the running kernel, or fetch Apple binaries. The initial shell is a proposed, revision-pinned environment, pending execution on a Nix host. Run `python3 scripts/check_docs.py` to check local Markdown links. See [experiments](experiments/README.md) for isolated test rules.
+Use `nix develop` (Nix with flakes enabled) for research tooling; it does not install Darwin, modify the running kernel, or fetch Apple binaries. The shells are pinned by `flake.lock` and verified on x86_64-linux; on aarch64-linux they are evaluated but not yet run ([R07](docs/research/nixos.md)). `nix develop .#kmod-aarch64` cross-compiles kernel modules (compile only) and `nix develop .#qemu-lab` provides QEMU. Run `python3 scripts/check_docs.py` to check local Markdown links. See [experiments](experiments/README.md) for isolated test rules.
 
 ## Boundaries
 
