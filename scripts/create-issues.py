@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Create missing bootstrap issues once GitHub CLI has authorized issue-write access."""
+"""Mirror missing bootstrap research briefs to public GitHub Issues.
+
+Note: Live agent task claiming, priorities, and dependencies live on the
+`beads-queue` branch accessed via `beads-q` (see AGENTS.md). This script only
+creates public GitHub Issue mirrors for `docs/research/tasks/NN.md`.
+"""
 import json
 import subprocess
 from pathlib import Path
