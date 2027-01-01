@@ -1,0 +1,21 @@
+# Handoff: #5 signed producer app (R05, `dbox-6ys`)
+
+- **Date / agent / branch / commit:** 2027-01-01 · claude · `experiment/05-signed-producer` · see the PR head.
+- **Issue and PR:** Refs #5. PR linked from [the handoff index](index.md).
+- **Scope and current state:** a dedicated, signed producer app for the reference Mac, so Accessibility (and Screen Recording) can be granted to it rather than to the Rex server. Built, signed and installed: **locally reproduced**. Permissions not granted yet; the event-posting path to other applications is not written.
+- **Upstream immutable revisions:** none used; Apple public APIs only (`codesign`, `security`, LaunchServices `open`).
+- **Environment:** reference Mac macOS 26.7.4 (25G429) x86_64, Core i7-6700, Radeon RX 460/560, Command Line Tools only (Swift 6.3.3). Linux host NixOS x86_64, Linux 7.3.9.
+- **Evidence:**
+  - App built from `mac/*.swift`, signed with hardened runtime, installed at `~/Applications/DarwinboxProducer.app`, `codesign --verify --strict` passes: **locally reproduced**.
+  - Designated requirement `identifier "io.github.deepwatrcreatur.darwinbox.producer" and certificate leaf = H"c43b0accef93f0df418e5db1d609386a9ead0131"`: **locally reproduced**. That grants survive a rebuild follows from the requirement: **hypothesis** until a grant exists to test it.
+  - Started by LaunchServices, `check` prints `screenCapture=false postEvent=false accessibility=false`: **locally reproduced**. The Screen Recording the earlier runs had came from the Rex server.
+  - `DBX_PRODUCER=app run.sh mac` stops at the check and removes its remote directory; `run.sh mac` still passes 49/49: **locally reproduced**.
+- **Reproduction:** see [the experiment README](../../experiments/05-seamless-window/README.md#signed-producer-app-reference-mac).
+- **Tests run / not run:** run as above. Not run: anything with the app granted; input to other applications.
+- **Failures / discarded paths:**
+  - Signing by certificate name fails (`no identity found`) because the certificate is untrusted; signing by SHA-1 works only once the keychain is on the search list.
+  - While testing that, a manual restore of the keychain search list set it to a malformed path for about a minute (zsh does not split unquoted variables). It was restored to its single original entry (`login.keychain-db`); `bundle.sh` now keeps the list in an array, restores it on every exit and checks the result.
+- **Security caveats:** the signing key sits in a keychain with an empty password, protected only by file permissions; anything that reads it can sign code that inherits the app's grants. No trust setting or search-list entry is left changed. Undo: remove the app from both permission lists, `identity.sh delete`, delete the app.
+- **Changed files:** `experiments/05-seamless-window/mac/app/{Info.plist,identity.sh,bundle.sh}`, `run.sh` (opt-in `DBX_PRODUCER=app`, cleanup of `mac/app/`), README, `docs/research/seamless.md`.
+- **Next smallest action:** the operator grants Screen Recording and Accessibility to `~/Applications/DarwinboxProducer.app` on the reference Mac. Then write the event-posting path (keyboard and pointer to one unmodified app, TextEdit with an empty document), rerun `DBX_PRODUCER=app run.sh mac`, and repeat the input, sheet and close checks.
+- **Ownership:** `dbox-6ys` stays claimed by claude until the PR merges.

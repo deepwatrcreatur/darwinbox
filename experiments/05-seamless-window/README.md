@@ -70,6 +70,51 @@ Tests run in a private headless sway or weston. They never touch the user's own 
 
 **Cleanup.** The script stops every process it started on both machines and deletes the files it created on the Mac, by name. The local work directory stays in `/tmp` for inspection, without the token. The producer stops by itself after 30 minutes, and the fixture exits when the producer does. After a `SIGKILL` of `run.sh`, close the `dbox-r05-*` rex session by hand.
 
+## Signed producer app (reference Mac)
+
+A producer compiled and run from a shell inherits the macOS permissions of
+whatever started it (on the reference Mac, the Rex server). Granting that
+process Accessibility would hand it to every command run through Rex. The
+signed app in `mac/app/` is a dedicated process to grant instead.
+
+| File | Runs on | What it does |
+| --- | --- | --- |
+| `mac/app/identity.sh create\|show\|sha1\|delete` | Mac | A self-signed code-signing certificate, "darwinbox local signing", in its own keychain `~/Library/Keychains/darwinbox-signing.keychain-db` (empty password, mode 0600). Not on the search list, not trusted system-wide. |
+| `mac/app/bundle.sh` | Mac | Builds `DarwinboxProducer.app` from `mac/*.swift`, signs it (hardened runtime, identifier `io.github.deepwatrcreatur.darwinbox.producer`), installs it at `~/Applications/DarwinboxProducer.app`, and runs `check` through LaunchServices. |
+| `DBX_PRODUCER=app run.sh mac` | Linux | The usual tests, with the installed app started by `open` in place of a freshly compiled binary. Stops before serving if `check` is not authorized. |
+
+```sh
+# From Linux, with the experiment directory copied to a private directory on the Mac:
+zsh mac/app/identity.sh create   # once
+zsh mac/app/bundle.sh            # after each change to mac/*.swift
+```
+
+- **Grants survive rebuilds.** The designated requirement is
+  `identifier "io.github.deepwatrcreatur.darwinbox.producer" and certificate leaf = H"<SHA-1>"`,
+  so a rebuilt app signed with the same certificate keeps its grants.
+  An ad-hoc signature would pin the code hash and lose them on every build.
+- **Grants the app needs.** Started by LaunchServices, the app is its own
+  responsible process and inherits nothing: it needs Screen Recording
+  (System Settings → Privacy & Security → Screen & System Audio Recording)
+  before it can capture, and Accessibility before input to other
+  applications can be tested. Add `~/Applications/DarwinboxProducer.app`
+  in each list.
+- **The certificate is untrusted on purpose.** `security find-identity`
+  reports `CSSMERR_TP_NOT_TRUSTED`; codesign signs with it by SHA-1 and the
+  grants match the requirement, so no trust setting is changed.
+- **GOTCHA: the keychain search list.** codesign finds an identity only in a
+  keychain on the user's search list, even with `--keychain`. `bundle.sh`
+  adds the signing keychain just for the signing step and restores the list
+  on every exit, then checks it. It refuses to start if it cannot read the
+  list cleanly.
+- **Security.** The key is protected only by the account's file
+  permissions: anything that can read it can sign code that gets the app's
+  grants. When R05 is done, remove the app from both permission lists, then
+  run `identity.sh delete` and delete `~/Applications/DarwinboxProducer.app`.
+- **Not yet done.** Granting Accessibility enables nothing by itself: the
+  producer still has no code that posts events to other applications. That
+  is the next change.
+
 ## Wire protocol
 
 Version 1, little endian. Every message starts with 24 bytes: `u32` magic `DBX1`, `u16` type, `u16` zero, `u64` window ID, `u32` body length, `u32` zero. Bodies are at most 64 KiB, except frames.
