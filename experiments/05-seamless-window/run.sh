@@ -5,6 +5,8 @@
 #   run.sh hostile                 malformed input, presenter built with ASan and UBSan
 #   run.sh weston                  short presentation smoke test in headless weston
 #   run.sh mac [measure SIZE...]   the same tests against a reference Mac; needs DBX_REX_SERVER=<rex host label>
+#     DBX_PRODUCER=app             on the Mac, use the installed, signed ~/Applications/DarwinboxProducer.app
+#                                  (mac/app/bundle.sh) started by LaunchServices, so its own grants apply
 # The local work directory stays in /tmp for inspection. On the Mac, only files created here are removed.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); root=$(cd "$here/../.." && pwd)
@@ -19,6 +21,10 @@ umask 077
 work=$(mktemp -d /tmp/dbx-XXXXXX)
 run="dbox-r05-$(basename "$work" | tr -dc A-Za-z0-9)"
 mac= pid= weston= tunnel= rdir=/tmp/$run
+app="\$HOME/Applications/DarwinboxProducer.app"
+# The producer's command line, for pkill/pgrep. An app producer runs from its bundle.
+if [ "${DBX_PRODUCER:-}" = app ]; then pattern="DarwinboxProducer.app/Contents/MacOS/producer serve --dir $rdir"
+else pattern="^$rdir/producer serve"; fi
 export PYTHONPATH="$here/test" PYTHONDONTWRITEBYTECODE=1
 
 rx() { rex -S "$DBX_REX_SERVER" "$@"; }
@@ -29,9 +35,9 @@ cleanup() {
   [ -z "$pid" ] || kill "$pid" 2>/dev/null
   [ -z "$weston" ] || kill "$weston" 2>/dev/null
   if [ -n "$mac" ]; then  # ending the producer also ends its fixture
-    rsh "pkill -TERM -f '^$rdir/producer serve'; sleep 2; pgrep -f '^$rdir/' | wc -l >$rdir/left"
+    rsh "pkill -TERM -f \"$pattern\"; sleep 2; pgrep -f \"$pattern|^$rdir/\" | wc -l >$rdir/left"
     rx cp -s "$run" ":$rdir/log" "$work/producer.log"; rx cp -s "$run" ":$rdir/left" "$work/left"
-    rsh "rm -f $rdir/{log,left,producer,producer.sock,token} $rdir/mac/{main,Wire,Session,Fixture}.swift; rmdir $rdir/mac $rdir" \
+    rsh "rm -f $rdir/{log,left,producer,producer.sock,token} $rdir/mac/{main,Wire,Session,Fixture}.swift $rdir/mac/app/{Info.plist,identity.sh,bundle.sh}; rmdir $rdir/mac/app $rdir/mac $rdir" \
       && echo "remote directory removed" || echo "WARNING: remote directory $rdir not removed"
     rx kill "$run"
     echo "remote processes left: $(tr -d ' ' <"$work/left")"
@@ -57,8 +63,13 @@ serve() {  # serve SIZE: start a producer with a fresh token; its socket is reac
   head -c 32 /dev/urandom >"$work/token"
   if [ -n "$mac" ]; then
     rx cp -s "$run" "$work/token" ":$rdir/token"
-    rx run -s "$run" --focus=false --shell=none -- /bin/zsh -c \
-      "exec $rdir/producer serve --dir $rdir --size $1 --allow-input --allow-clipboard --test-ops --ttl 1800 >>$rdir/log 2>&1" >/dev/null
+    local flags="serve --dir $rdir --size $1 --allow-input --allow-clipboard --test-ops --ttl 1800"
+    if [ "${DBX_PRODUCER:-}" = app ]; then
+      # WHY: started by LaunchServices, the app is its own responsible process.
+      rsh "open -n --stdout $rdir/log --stderr $rdir/log $app --args $flags"
+    else
+      rx run -s "$run" --focus=false --shell=none -- /bin/zsh -c "exec $rdir/producer $flags >>$rdir/log 2>&1" >/dev/null
+    fi
     tunnel="rex -S $DBX_REX_SERVER forward new -s $run -L $work/s.sock:$rdir/producer.sock"
     sleep 3
   else
@@ -69,15 +80,20 @@ serve() {  # serve SIZE: start a producer with a fresh token; its socket is reac
   fi
 }
 unserve() {
-  if [ -n "$mac" ]; then rsh "pkill -TERM -f '^$rdir/producer serve'; sleep 2"
+  if [ -n "$mac" ]; then rsh "pkill -TERM -f \"$pattern\"; sleep 2"
   else kill "$pid"; wait "$pid" 2>/dev/null || true; pid=; fi
 }
 
 if [ -n "$mac" ]; then
   rx new "$run" -- /bin/zsh -c "mkdir -m 700 $rdir && exec sleep 7200" >/dev/null; sleep 1
   rx cp -s "$run" -r "$here/mac" ":$rdir/"
-  rsh "cd $rdir && swiftc -O -swift-version 5 mac/*.swift -o producer >log 2>&1 && ./producer check >>log 2>&1" \
-    || { echo "build or permission check failed; see the producer log"; exit 1; }
+  if [ "${DBX_PRODUCER:-}" = app ]; then
+    rsh "touch $rdir/log && codesign --verify --strict $app && open -n -W --stdout $rdir/log --stderr $rdir/log $app --args check && grep -q '^RESULT authorized' $rdir/log" \
+      || { echo "the installed app is missing, unsigned or lacks a permission; see the producer log"; exit 1; }
+  else
+    rsh "cd $rdir && swiftc -O -swift-version 5 mac/*.swift -o producer >log 2>&1 && ./producer check >>log 2>&1" \
+      || { echo "build or permission check failed; see the producer log"; exit 1; }
+  fi
 fi
 common=(--presenter "$work/b/presenter" --vpointer "$work/b/vpointer" --socket "$work/s.sock" --token "$work/token" --work "$work")
 case $mode in

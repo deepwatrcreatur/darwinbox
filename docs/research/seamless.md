@@ -187,6 +187,7 @@ The second-window rows were recorded with an earlier revision of the code, `b03f
 - **R08.** Use the CSV rows as the copied baseline. The next useful comparisons are damage-only transfer and compression, a 60 Hz guest display, and a physical Linux output.
 - **Bridge protocol.** Four rules proved necessary and belong in a shared interface: an ID per window lifetime, a serial on every resize, a separate on-screen state, and acknowledgement at commit. This experiment's format is not a proposal for that interface; it needs an ADR.
 - **Next smallest step.** The operator decides whether to grant Accessibility to a dedicated, signed producer. That single permission would allow a test of input, parent relations and close detection with a second app that does not cooperate.
+- **Signed producer (2027-01-01), locally reproduced.** `DarwinboxProducer.app` is built, signed with a local self-signed certificate and installed on the reference Mac ([experiment README](../../experiments/05-seamless-window/README.md#signed-producer-app-reference-mac)). Its designated requirement names the identifier and the certificate leaf, so grants survive rebuilds. Started by LaunchServices it reports `screenCapture=false postEvent=false accessibility=false`: it inherits nothing, so both Screen Recording and Accessibility must be granted to it. `DBX_PRODUCER=app run.sh mac` stops at that check; the default mode still passes 49/49. The event-posting path for other applications is not written yet.
 
 ## 7. Limitations
 
